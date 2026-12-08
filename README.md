@@ -15,6 +15,76 @@ resources into Infracost's cost tree with Terraform types (`aws_instance`,
 snake_case attributes, and the official Infracost provider plugins price them.
 No custom pricing logic.
 
+## Installation
+
+You need:
+
+- The [Infracost CLI](https://www.infracost.io/docs/) v2 (the plugin-based CLI),
+  signed in with `infracost auth login`
+- [Go](https://go.dev/dl/) 1.25 or later, because there are no prebuilt
+  release binaries yet
+
+The CLI loads every parser plugin it finds in its plugin directory, so
+installing this plugin means building the binary and copying it there:
+
+```sh
+# 1. Build the plugin (installs to $(go env GOPATH)/bin by default)
+go install github.com/haarchri/infracost-parser-crossplane@latest
+
+# 2. Find the CLI's plugin directory (printed on the "Path:" line)
+PLUGIN_DIR="$(infracost plugin list | awk '/^Path:/ {print $2}')"
+
+# 3. Copy the plugin into it
+mkdir -p "$PLUGIN_DIR"
+cp "$(go env GOPATH)/bin/infracost-parser-crossplane" "$PLUGIN_DIR/"
+
+# 4. Check that the CLI found it: haarchri/crossplane should be listed under Parsers
+infracost plugin list
+```
+
+The default plugin directory is:
+
+| OS | Plugin directory |
+|---|---|
+| macOS | `~/Library/Caches/infracost/plugins` |
+| Linux | `$XDG_CACHE_HOME/infracost/plugins` (usually `~/.cache/infracost/plugins`) |
+| Windows | `%LocalAppData%\infracost\plugins` (copy `infracost-parser-crossplane.exe`) |
+
+If you set `INFRACOST_CLI_PLUGIN_CACHE_DIRECTORY`, the CLI uses that directory
+instead.
+
+You can also clone this repository and run `make install`. The Makefile
+defaults to the macOS directory, so on other platforms pass the right path,
+for example `make install PLUGIN_DIR=~/.cache/infracost/plugins`.
+
+`infracost plugin update` only updates the official plugins. To update this
+one, repeat steps 1 and 3.
+
+## Usage
+
+1. Render your Crossplane composition into its own directory. The plugin reads
+   rendered files from disk, so you can't pipe the output into `infracost`:
+
+   ```sh
+   mkdir -p rendered
+   crossplane composition render xr.yaml composition.yaml functions.yaml > rendered/rendered.yaml
+   ```
+
+2. Scan that directory:
+
+   ```sh
+   infracost scan rendered
+   ```
+
+3. Look at the results:
+
+   ```sh
+   infracost inspect --group-by resource
+   ```
+
+See [Workflow](#workflow) for more ways to render, and
+[What gets parsed](#what-gets-parsed) for the resources the plugin prices.
+
 ## Workflow
 
 Render your composition first, then point infracost at the output:
@@ -28,7 +98,7 @@ up composition render --xrd apis/networks/definition.yaml \
 # or with the crossplane CLI
 crossplane composition render xr.yaml composition.yaml functions.yaml > rendered.yaml
 
-infracost breakdown --path .
+infracost scan .
 ```
 
 The plugin protocol is path-based, so the render output must land in a file —
@@ -146,7 +216,7 @@ For local development point the CLI at a scratch plugin dir:
 
 ```sh
 export INFRACOST_CLI_PLUGIN_DIR=$PWD
-infracost breakdown --path examples/ --log-level debug
+infracost scan examples/ --debug
 ```
 
 ## Limitations
