@@ -17,15 +17,29 @@ No custom pricing logic.
 
 ## Installation
 
-You need:
+You need the [Infracost CLI](https://www.infracost.io/docs/) v2 (the
+plugin-based CLI), signed in with `infracost auth login`. The plugin is listed
+in the [infracost-plugins](https://github.com/haarchri/infracost-plugins)
+registry, so installing it is one command — the CLI downloads a prebuilt,
+checksum-verified binary for your OS/architecture:
 
-- The [Infracost CLI](https://www.infracost.io/docs/) v2 (the plugin-based CLI),
-  signed in with `infracost auth login`
-- [Go](https://go.dev/dl/) 1.25 or later, because there are no prebuilt
-  release binaries yet
+```sh
+infracost plugin install crossplane
 
-The CLI loads every parser plugin it finds in its plugin directory, so
-installing this plugin means building the binary and copying it there:
+# Check that the CLI found it: haarchri/crossplane should be listed under
+# Parsers with a (registry) marker
+infracost plugin list
+```
+
+`infracost plugin update` updates it alongside the official plugins, and
+`infracost plugin uninstall crossplane` removes it. To pin a specific version
+(held by `plugin update`), install it as `crossplane@v0.1.0`.
+
+### From source
+
+With [Go](https://go.dev/dl/) 1.25 or later you can build and install the
+plugin yourself instead. The CLI loads every parser plugin it finds in its
+plugin directory:
 
 ```sh
 # 1. Build the plugin (installs to $(go env GOPATH)/bin by default)
@@ -37,28 +51,14 @@ PLUGIN_DIR="$(infracost plugin list | awk '/^Path:/ {print $2}')"
 # 3. Copy the plugin into it
 mkdir -p "$PLUGIN_DIR"
 cp "$(go env GOPATH)/bin/infracost-parser-crossplane" "$PLUGIN_DIR/"
-
-# 4. Check that the CLI found it: haarchri/crossplane should be listed under Parsers
-infracost plugin list
 ```
 
-The default plugin directory is:
-
-| OS | Plugin directory |
-|---|---|
-| macOS | `~/Library/Caches/infracost/plugins` |
-| Linux | `$XDG_CACHE_HOME/infracost/plugins` (usually `~/.cache/infracost/plugins`) |
-| Windows | `%LocalAppData%\infracost\plugins` (copy `infracost-parser-crossplane.exe`) |
-
-If you set `INFRACOST_CLI_PLUGIN_CACHE_DIRECTORY`, the CLI uses that directory
-instead.
-
 You can also clone this repository and run `make install`. The Makefile
-defaults to the macOS directory, so on other platforms pass the right path,
-for example `make install PLUGIN_DIR=~/.cache/infracost/plugins`.
-
-`infracost plugin update` only updates the official plugins. To update this
-one, repeat steps 1 and 3.
+defaults to the macOS plugin directory (`~/Library/Caches/infracost/plugins`);
+on other platforms pass the right path, for example
+`make install PLUGIN_DIR=~/.cache/infracost/plugins`. Source builds report
+version `dev` and are never touched by `plugin update` — update by repeating
+the build.
 
 ## Usage
 

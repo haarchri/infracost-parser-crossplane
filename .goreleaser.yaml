@@ -1,0 +1,35 @@
+version: 2
+
+project_name: infracost-parser-crossplane
+
+builds:
+  - binary: infracost-parser-crossplane
+    main: .
+    env:
+      - CGO_ENABLED=0
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    ignore:
+      - goos: windows
+        goarch: arm64
+    ldflags:
+      # The Infracost CLI treats "dev" as a local build and skips updates, so
+      # releases must report the real tag.
+      - -s -w -X github.com/haarchri/infracost-parser-crossplane/server.version=v{{ .Version }}
+
+# Artifact naming is the contract with the infracost-plugins registry:
+# <binary>_<version>_<os>_<arch>.tar.gz (zip on windows), binary at the
+# archive root, one .sha256 sidecar per artifact.
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_v{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+
+checksum:
+  split: true
+  algorithm: sha256
+
+changelog:
+  use: github
