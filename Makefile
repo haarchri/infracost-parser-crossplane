@@ -1,6 +1,6 @@
 BINARY := infracost-parser-crossplane
 VERSION := $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
-LDFLAGS := -X github.com/haarchri/infracost-parser-crossplane/server.version=$(VERSION)
+LDFLAGS := -X github.com/upbound/infracost-parser-crossplane/server.version=$(VERSION)
 
 # Plugin dir for local development; export INFRACOST_CLI_PLUGIN_DIR=$(PLUGIN_DIR)
 # when running infracost so it loads from here instead of the cache.

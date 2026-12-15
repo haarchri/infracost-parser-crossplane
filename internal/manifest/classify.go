@@ -3,7 +3,7 @@ package manifest
 import (
 	"strings"
 
-	"github.com/haarchri/infracost-parser-crossplane/internal/mappings"
+	"github.com/upbound/infracost-parser-crossplane/internal/mappings"
 )
 
 // Class buckets a rendered document for the Parse pipeline.

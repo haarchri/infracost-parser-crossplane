@@ -15,7 +15,7 @@ import (
 	pluginpb "github.com/infracost/proto/gen/go/infracost/plugin"
 	"google.golang.org/grpc"
 
-	"github.com/haarchri/infracost-parser-crossplane/server"
+	"github.com/upbound/infracost-parser-crossplane/server"
 )
 
 const maxMessageSize = 64 * 1024 * 1024

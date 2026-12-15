@@ -15,7 +15,7 @@ builds:
     ldflags:
       # The Infracost CLI treats "dev" as a local build and skips updates, so
       # releases must report the real tag.
-      - -s -w -X github.com/haarchri/infracost-parser-crossplane/server.version=v{{ .Version }}
+      - -s -w -X github.com/upbound/infracost-parser-crossplane/server.version=v{{ .Version }}
 
 # Artifact naming is the contract with the infracost-plugins registry:
 # <binary>_<version>_<os>_<arch>.tar.gz (zip on windows), binary at the

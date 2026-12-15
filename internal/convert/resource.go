@@ -10,8 +10,8 @@ import (
 	parserpb "github.com/infracost/proto/gen/go/infracost/parser"
 	"github.com/infracost/proto/gen/go/infracost/tree"
 
-	"github.com/haarchri/infracost-parser-crossplane/internal/manifest"
-	"github.com/haarchri/infracost-parser-crossplane/internal/mappings"
+	"github.com/upbound/infracost-parser-crossplane/internal/manifest"
+	"github.com/upbound/infracost-parser-crossplane/internal/mappings"
 )
 
 const (

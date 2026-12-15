@@ -23,7 +23,7 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/protobuf/encoding/protojson"
 
-	"github.com/haarchri/infracost-parser-crossplane/server"
+	"github.com/upbound/infracost-parser-crossplane/server"
 )
 
 var handshake = goplugin.HandshakeConfig{

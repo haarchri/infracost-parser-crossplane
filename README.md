@@ -19,14 +19,14 @@ No custom pricing logic.
 
 You need the [Infracost CLI](https://www.infracost.io/docs/) v2 (the
 plugin-based CLI), signed in with `infracost auth login`. The plugin is listed
-in the [infracost-plugins](https://github.com/haarchri/infracost-plugins)
+in the [infracost-plugins](https://github.com/upbound/infracost-plugins)
 registry, so installing it is one command — the CLI downloads a prebuilt,
 checksum-verified binary for your OS/architecture:
 
 ```sh
 infracost plugin install crossplane
 
-# Check that the CLI found it: haarchri/crossplane should be listed under
+# Check that the CLI found it: upbound/crossplane should be listed under
 # Parsers with a (registry) marker
 infracost plugin list
 ```
@@ -43,7 +43,7 @@ plugin directory:
 
 ```sh
 # 1. Build the plugin (installs to $(go env GOPATH)/bin by default)
-go install github.com/haarchri/infracost-parser-crossplane@latest
+go install github.com/upbound/infracost-parser-crossplane@latest
 
 # 2. Find the CLI's plugin directory (printed on the "Path:" line)
 PLUGIN_DIR="$(infracost plugin list | awk '/^Path:/ {print $2}')"
@@ -209,7 +209,7 @@ make build            # build the plugin binary
 make test             # unit tests (golden fixtures under server/testdata)
 make install          # copy the binary into the infracost plugin directory
 make e2e              # breakdown over e2e/fixtures (aws, azure, gcp demos)
-infracost plugin list # verify discovery: "haarchri/crossplane"
+infracost plugin list # verify discovery: "upbound/crossplane"
 ```
 
 For local development point the CLI at a scratch plugin dir:

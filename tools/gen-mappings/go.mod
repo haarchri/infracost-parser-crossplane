@@ -1,4 +1,4 @@
-module github.com/haarchri/infracost-parser-crossplane/tools/gen-mappings
+module github.com/upbound/infracost-parser-crossplane/tools/gen-mappings
 
 go 1.27.4
 

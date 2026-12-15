@@ -7,7 +7,7 @@ import (
 
 	"github.com/infracost/proto/gen/go/infracost/tree"
 
-	"github.com/haarchri/infracost-parser-crossplane/internal/mappings"
+	"github.com/upbound/infracost-parser-crossplane/internal/mappings"
 )
 
 // projectAttributes builds a resource's tree attributes from its calibrated

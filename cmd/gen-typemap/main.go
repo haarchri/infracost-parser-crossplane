@@ -37,7 +37,7 @@ import (
 	treepb "github.com/infracost/proto/gen/go/infracost/tree"
 	"google.golang.org/grpc"
 
-	"github.com/haarchri/infracost-parser-crossplane/internal/mappings"
+	"github.com/upbound/infracost-parser-crossplane/internal/mappings"
 )
 
 const batchSize = 100

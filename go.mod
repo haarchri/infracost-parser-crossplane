@@ -1,4 +1,4 @@
-module github.com/haarchri/infracost-parser-crossplane
+module github.com/upbound/infracost-parser-crossplane
 
 go 1.25.5
 

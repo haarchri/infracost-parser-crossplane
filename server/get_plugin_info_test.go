@@ -12,7 +12,7 @@ func TestGetPluginInfo(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GetPluginInfo: %v", err)
 	}
-	if got, want := resp.GetName(), "haarchri/crossplane"; got != want {
+	if got, want := resp.GetName(), "upbound/crossplane"; got != want {
 		t.Errorf("name = %q, want %q", got, want)
 	}
 	if got, want := resp.GetType(), pluginpb.PluginType_PARSER; got != want {

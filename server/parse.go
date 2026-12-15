@@ -12,10 +12,10 @@ import (
 	pluginpb "github.com/infracost/proto/gen/go/infracost/plugin"
 	"github.com/infracost/proto/gen/go/infracost/tree"
 
-	"github.com/haarchri/infracost-parser-crossplane/internal/convert"
-	"github.com/haarchri/infracost-parser-crossplane/internal/manifest"
-	"github.com/haarchri/infracost-parser-crossplane/internal/mappings"
-	"github.com/haarchri/infracost-parser-crossplane/options"
+	"github.com/upbound/infracost-parser-crossplane/internal/convert"
+	"github.com/upbound/infracost-parser-crossplane/internal/manifest"
+	"github.com/upbound/infracost-parser-crossplane/internal/mappings"
+	"github.com/upbound/infracost-parser-crossplane/options"
 )
 
 func (s *Server) Parse(_ context.Context, req *pluginpb.ParseRequest) (*pluginpb.ParseResponse, error) {

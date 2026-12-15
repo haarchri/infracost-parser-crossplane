@@ -3,6 +3,7 @@
 
 # Binaries
 /infracost-parser-crossplane
+/tools/gen-mappings/gen-mappings
 *.exe
 *.dll
 *.so

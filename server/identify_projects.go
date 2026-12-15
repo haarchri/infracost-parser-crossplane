@@ -10,7 +10,7 @@ import (
 
 	pluginpb "github.com/infracost/proto/gen/go/infracost/plugin"
 
-	"github.com/haarchri/infracost-parser-crossplane/internal/mappings"
+	"github.com/upbound/infracost-parser-crossplane/internal/mappings"
 )
 
 // sniffLimit caps how much of a file the identification scan reads. Rendered
